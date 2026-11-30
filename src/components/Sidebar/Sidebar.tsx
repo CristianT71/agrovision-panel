@@ -78,7 +78,7 @@ const ITEM_REGLAS_ZONA: Item = { to: '/reglas-zona', label: 'Reglas de zona', ic
 // RF-02.2 — accesos exclusivos del rol Profesional
 const ITEMS_PROFESIONAL: Item[] = [
   { to: '/solicitudes', label: 'Solicitudes', icon: iconInbox },
-  { to: '/catalogo', label: 'Catálogo de plagas', icon: iconBook },
+  { to: '/catalogo', label: 'Catálogo de afecciones', icon: iconBook },
   ITEM_REGLAS_ZONA,
 ]
 
