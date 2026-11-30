@@ -9,7 +9,7 @@ export type EstadoSolicitud = (typeof ESTADOS_SOLICITUD)[number]
 export const TIPOS_RESULTADO = [
   'Confirma diagnóstico IA',
   'Corrige diagnóstico IA',
-  'Plaga nueva',
+  'Afeccion nueva',
   'Imagen no diagnosticable',
   'Planta sana',
 ] as const

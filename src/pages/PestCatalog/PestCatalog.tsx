@@ -50,7 +50,7 @@ export default function PestCatalog() {
       {/* Encabezado */}
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Catálogo de plagas</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Catálogo de afecciones</h1>
           <p className="mt-1 text-sm text-gray-500">
             Fichas fitosanitarias validadas para café colombiano
           </p>

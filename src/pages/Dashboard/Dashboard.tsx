@@ -407,7 +407,7 @@ export default function Dashboard() {
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-5">
           {resoluciones.filas.map((r) => {
             const meta = META_RESOLUCION[r.tipo]
-            const esPlagaNueva = r.tipo === 'Plaga nueva'
+            const esPlagaNueva = r.tipo === 'Afeccion nueva'
             return (
               <article
                 key={r.tipo}
@@ -429,7 +429,7 @@ export default function Dashboard() {
                   <span className={`shrink-0 text-sm font-semibold ${meta.texto}`}>{r.porcentaje}%</span>
                 </div>
 
-                {/* RF-06.6 — aislar los casos de "Plaga nueva" */}
+                {/* RF-06.6 — aislar los casos de "afecciones nueva" */}
                 {esPlagaNueva && (
                   <button
                     type="button"
@@ -452,9 +452,9 @@ export default function Dashboard() {
 
       {/* ---------- Tendencia de plagas nuevas — RF-06.7 ---------- */}
       <div className="mt-5 rounded-2xl bg-white p-6">
-        <h2 className="font-semibold text-gray-900">Tendencia de plagas nuevas</h2>
+        <h2 className="font-semibold text-gray-900">Tendencia de afecciones nuevas</h2>
         <p className="mt-1 text-sm text-gray-500">
-          Casos resueltos como "Plaga nueva" {semanal ? 'por semana' : 'por día'} — señal de alerta
+          Casos resueltos como "Afeccion nueva" {semanal ? 'por semana' : 'por día'} — señal de alerta
           para reentrenamiento cuando aparecen clases que el modelo no conoce
         </p>
 
@@ -506,7 +506,7 @@ export default function Dashboard() {
                 <Line
                   type="monotone"
                   dataKey="total"
-                  name="Plaga nueva"
+                  name="Afeccion nueva"
                   stroke={NARANJA}
                   strokeWidth={2}
                   dot={{ r: 3.5, fill: NARANJA, strokeWidth: 0 }}
@@ -558,7 +558,7 @@ function ModalPlagasNuevas({
         <div className="px-6 pt-6">
           <h2 className="text-xl font-bold text-gray-900">Casos para reentrenamiento</h2>
           <p className="mt-0.5 text-sm text-gray-500">
-            {total} {total === 1 ? 'caso resuelto' : 'casos resueltos'} como plaga nueva en el periodo
+            {total} {total === 1 ? 'caso resuelto' : 'casos resueltos'} como afeccion nueva en el periodo
             {total > casos.length && ` · Mostrando los ${casos.length} más recientes`}
           </p>
         </div>
