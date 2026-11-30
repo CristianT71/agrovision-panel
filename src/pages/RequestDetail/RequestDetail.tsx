@@ -15,6 +15,7 @@ import {
   versionModeloCorta,
   type Solicitud,
   type TipoResultado,
+  etiquetaTipoResultado,
 } from '../../api/solicitudes/solicitudes.service'
 import { clavesPermisosContacto, permisosContactoService } from '../../api/permisos-contacto/permisos-contacto.service'
 import { mensajeDeError } from '../../api/axios'
@@ -282,7 +283,7 @@ function ResolucionLectura({ solicitud: s }: { solicitud: Solicitud }) {
           <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs text-[#4a8563]">
             {s.tipoResultado && (
               <span>
-                Tipo: <strong className="font-semibold">{s.tipoResultado}</strong>
+                Tipo: <strong className="font-semibold">{etiquetaTipoResultado(s.tipoResultado)}</strong>
               </span>
             )}
             {s.plagaIdentificada && (
@@ -361,7 +362,7 @@ function FormularioResolucion({ solicitud }: { solicitud: Solicitud }) {
           <option value="">Seleccionar tipo</option>
           {TIPOS_RESULTADO.map((t) => (
             <option key={t} value={t} className="text-gray-800">
-              {t}
+              {etiquetaTipoResultado(t)}
             </option>
           ))}
         </select>

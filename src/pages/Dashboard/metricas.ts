@@ -232,8 +232,8 @@ export const META_RESOLUCION: Record<
     barra: 'bg-blue-500',
     texto: 'text-blue-600',
   },
-  'Afeccion nueva': {
-    titulo: 'Afeccion nueva',
+  'Plaga nueva': {
+    titulo: 'Afección nueva',
     descripcion: 'Clase que el modelo no conoce: candidata a reentrenamiento',
     barra: 'bg-amber-500',
     texto: 'text-amber-600',

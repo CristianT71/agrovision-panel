@@ -9,11 +9,14 @@ export type EstadoSolicitud = (typeof ESTADOS_SOLICITUD)[number]
 export const TIPOS_RESULTADO = [
   'Confirma diagnóstico IA',
   'Corrige diagnóstico IA',
-  'Afeccion nueva',
+  'Plaga nueva',
   'Imagen no diagnosticable',
   'Planta sana',
 ] as const
 export type TipoResultado = (typeof TIPOS_RESULTADO)[number]
+
+// En pantalla se habla de «afección»; el valor que viaja a la API sigue siendo 'Plaga nueva'
+export const etiquetaTipoResultado = (tipo: string) => (tipo === 'Plaga nueva' ? 'Afección nueva' : tipo)
 
 export interface Solicitud {
   id: string

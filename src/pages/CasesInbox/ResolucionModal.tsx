@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { codigoSolicitud, type Solicitud } from '../../api/solicitudes/solicitudes.service'
+import { codigoSolicitud, type Solicitud, etiquetaTipoResultado } from '../../api/solicitudes/solicitudes.service'
 import AnexosLectura from '../../components/AnexosLectura/AnexosLectura'
 import { PlagaBadge } from '../../components/StatusBadge/StatusBadge'
 import { formatearFecha, formatearFechaHora } from '../../utils/fechas'
@@ -56,7 +56,7 @@ export default function ResolucionModal({ solicitud: s, nombreAgronomo, onClose 
                 {s.fechaResolucion && <p className="text-gray-500">{formatearFechaHora(s.fechaResolucion)}</p>}
                 {s.tipoResultado && (
                   <p>
-                    Tipo de resultado: <strong className="font-semibold text-gray-800">{s.tipoResultado}</strong>
+                    Tipo de resultado: <strong className="font-semibold text-gray-800">{etiquetaTipoResultado(s.tipoResultado)}</strong>
                   </p>
                 )}
                 {s.plagaIdentificada && (
