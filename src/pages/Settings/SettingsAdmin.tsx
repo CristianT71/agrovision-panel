@@ -217,7 +217,7 @@ export default function SettingsAdmin() {
         {/* RNF-02.2 — cierre por inactividad */}
         <Fila
           etiqueta="Cierre de sesión por inactividad"
-          nota="Cierra la sesión de administradores y agrónomos tras este tiempo sin actividad; se aplica en menos de un minuto"
+          nota="Pide un código nuevo a administradores y agrónomos solo si pasan este tiempo sin entrar; cada ingreso reinicia la cuenta"
         >
           <Selector
             valor={sis.expiracionSesion}

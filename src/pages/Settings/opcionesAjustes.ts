@@ -20,7 +20,7 @@ export const SISTEMA = [
 
 export const UMBRALES_PLAGA = ['3 casos/semana', '5 casos/semana', '8 casos/semana', '10 casos/semana']
 export const CARGAS_MAXIMAS = ['5 casos', '10 casos', '15 casos', 'Sin límite']
-export const EXPIRACIONES = ['15 minutos', '30 minutos', '1 hora', '4 horas']
+export const EXPIRACIONES = ['1 día', '7 días', '15 días', '30 días']
 
 // "10 casos" -> 10; "Sin límite" -> null
 export function cargaMaximaComoNumero(valor: string): number | null {
