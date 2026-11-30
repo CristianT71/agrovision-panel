@@ -4,6 +4,8 @@ import Login from './pages/Login/Login'
 import RequestAccess from './pages/RequestAccess/RequestAccess'
 import Descargas from './pages/Descargas/Descargas'
 import Docs from './pages/Docs/Docs'
+import Privacidad from './pages/Legal/Privacidad'
+import EliminarCuenta from './pages/Legal/EliminarCuenta'
 import PanelLayout from './layouts/PanelLayout/PanelLayout'
 import RutaProtegida from './layouts/RutaProtegida/RutaProtegida'
 import { obtenerSesion, rutaInicial } from './api/auth/session'
@@ -57,6 +59,9 @@ function App() {
         <Route path="/descargas" element={<Descargas />} />
         {/* Referencia pública de la API: sin sesión y sin enlace desde los menús */}
         <Route path="/docs" element={<Docs />} />
+        {/* Públicas y exigidas por Google Play */}
+        <Route path="/privacidad" element={<Privacidad />} />
+        <Route path="/eliminar-cuenta" element={<EliminarCuenta />} />
 
         <Route element={<RutaProtegida />}>
           <Route element={<PanelLayout />}>
