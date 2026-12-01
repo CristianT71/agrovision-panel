@@ -147,7 +147,7 @@ export default function Profile() {
         <div className="border-t border-gray-100 py-4">
           <p className="font-medium text-gray-900">Duración de la sesión</p>
           <p className="mt-0.5 text-sm text-gray-500">
-            Por seguridad, la sesión se cierra automáticamente a los 30 minutos
+            La sesión se mantiene mientras entres con frecuencia; se cierra si pasas varios días sin usar el panel (7, salvo que el administrador lo cambie)
           </p>
         </div>
       </section>

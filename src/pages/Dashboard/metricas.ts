@@ -233,7 +233,7 @@ export const META_RESOLUCION: Record<
     texto: 'text-blue-600',
   },
   'Plaga nueva': {
-    titulo: 'Plaga nueva',
+    titulo: 'Afección nueva',
     descripcion: 'Clase que el modelo no conoce: candidata a reentrenamiento',
     barra: 'bg-amber-500',
     texto: 'text-amber-600',

@@ -17,7 +17,7 @@ api.interceptors.request.use((config) => {
   // Si la petición ya trae su token (ej. justo después del login) no se reemplaza
   if (token && !config.headers.Authorization) config.headers.Authorization = `Bearer ${token}`
   // El servidor no cuenta como actividad lo que el panel consulta solo (notificaciones, monitores):
-  // así la sesión de una pestaña desatendida caduca a los 30 min (RNF-02.2)
+  // así la sesión de una pestaña desatendida termina por caducar (RNF-02.2)
   if (Date.now() - ultimaActividad() > SEGUNDOS_PARA_SONDEO * 1000) config.headers['X-Sondeo'] = '1'
   return config
 })

@@ -15,6 +15,9 @@ export const TIPOS_RESULTADO = [
 ] as const
 export type TipoResultado = (typeof TIPOS_RESULTADO)[number]
 
+// En pantalla se habla de «afección»; el valor que viaja a la API sigue siendo 'Plaga nueva'
+export const etiquetaTipoResultado = (tipo: string) => (tipo === 'Plaga nueva' ? 'Afección nueva' : tipo)
+
 export interface Solicitud {
   id: string
   productorId: string

@@ -5,10 +5,10 @@ import { authService } from '../../api/auth/auth.service'
 import { iniciarActividadSiFalta, registrarActividad, sesionInactiva } from '../../api/auth/actividad'
 import { cerrarSesion, obtenerToken } from '../../api/auth/session'
 
-// RNF-02.2 — tras el tiempo sin actividad real del usuario se cierra la sesión. Lo configura el administrador
-// en Ajustes (por defecto 30 min). El servidor también lo aplica, pero no puede decidirlo solo si la pestaña
+// RNF-02.2 — tras el tiempo sin entrar ni usar el panel se cierra la sesión; entrar reinicia la cuenta. Lo
+// configura el administrador en Ajustes (por defecto 7 días, para no pedir códigos por SMS a cada rato). El servidor también lo aplica, pero no puede decidirlo solo si la pestaña
 // no hace peticiones, y el sondeo de notificaciones y monitores no cuenta como actividad.
-export const MINUTOS_INACTIVIDAD = 30
+export const MINUTOS_INACTIVIDAD = 7 * 24 * 60
 const MINUTOS_ENTRE_CONSULTAS = 5
 const EVENTOS = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const
 
@@ -49,8 +49,10 @@ export function useCierrePorInactividad() {
   useEffect(() => {
     minutos.current = configurados ?? MINUTOS_INACTIVIDAD
     listo.current = consultado
-    // Al abrir el panel (o recargarlo) tras el límite, la sesión se cierra en vez de renovarse
-    if (consultado && sesionInactiva(minutos.current)) void salir()
+    if (!consultado) return
+    // Al abrir el panel (o recargarlo) tras el límite, la sesión se cierra; si entra a tiempo, se reinicia la cuenta
+    if (sesionInactiva(minutos.current)) void salir()
+    else if (document.visibilityState === 'visible') registrarActividad()
   }, [configurados, consultado])
 
   useEffect(() => {

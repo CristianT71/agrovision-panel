@@ -115,7 +115,7 @@ export default function SettingsAdmin() {
 
         {/* RF-06.7 — umbral de alerta preventiva */}
         <Fila
-          etiqueta="Umbral de alerta por plaga nueva"
+          etiqueta="Umbral de alerta por afección nueva"
           nota="Detona la alerta de reentrenamiento al superarse"
         >
           <Selector
@@ -178,11 +178,11 @@ export default function SettingsAdmin() {
           />
         </Fila>
 
-        <Fila etiqueta="Alerta de plaga nueva" nota="Al superarse el umbral configurado arriba">
+        <Fila etiqueta="Alerta de afección nueva" nota="Al superarse el umbral configurado arriba">
           <Toggle
             activo={p.alertaPlagaNueva}
             onChange={(v) => personales.cambiar('alertaPlagaNueva', v)}
-            etiqueta="Alerta de plaga nueva"
+            etiqueta="Alerta de afección nueva"
           />
         </Fila>
 
@@ -217,7 +217,7 @@ export default function SettingsAdmin() {
         {/* RNF-02.2 — cierre por inactividad */}
         <Fila
           etiqueta="Cierre de sesión por inactividad"
-          nota="Cierra la sesión de administradores y agrónomos tras este tiempo sin actividad; se aplica en menos de un minuto"
+          nota="Pide un código nuevo a administradores y agrónomos solo si pasan este tiempo sin entrar; cada ingreso reinicia la cuenta"
         >
           <Selector
             valor={sis.expiracionSesion}

@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { clavesSolicitudes, solicitudesService } from '../../api/solicitudes/solicitudes.service'
+import { clavesSolicitudes, solicitudesService, etiquetaTipoResultado } from '../../api/solicitudes/solicitudes.service'
 import { mensajeDeError } from '../../api/axios'
 import { PlagaBadge } from '../../components/StatusBadge/StatusBadge'
 import { formatearFecha } from '../../utils/fechas'
@@ -44,8 +44,8 @@ export default function CasosSimilares({ solicitudId }: { solicitudId: string })
                 </div>
               )}
               {caso.tipoResultado && (
-                <p className="mt-1.5 truncate text-xs text-gray-600" title={caso.tipoResultado}>
-                  {caso.tipoResultado}
+                <p className="mt-1.5 truncate text-xs text-gray-600" title={etiquetaTipoResultado(caso.tipoResultado)}>
+                  {etiquetaTipoResultado(caso.tipoResultado)}
                 </p>
               )}
               {caso.fechaResolucion && (

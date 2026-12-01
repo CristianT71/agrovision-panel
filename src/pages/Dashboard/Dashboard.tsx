@@ -452,9 +452,9 @@ export default function Dashboard() {
 
       {/* ---------- Tendencia de plagas nuevas — RF-06.7 ---------- */}
       <div className="mt-5 rounded-2xl bg-white p-6">
-        <h2 className="font-semibold text-gray-900">Tendencia de plagas nuevas</h2>
+        <h2 className="font-semibold text-gray-900">Tendencia de afecciones nuevas</h2>
         <p className="mt-1 text-sm text-gray-500">
-          Casos resueltos como "Plaga nueva" {semanal ? 'por semana' : 'por día'} — señal de alerta
+          Casos resueltos como "Afección nueva" {semanal ? 'por semana' : 'por día'} — señal de alerta
           para reentrenamiento cuando aparecen clases que el modelo no conoce
         </p>
 
@@ -493,7 +493,7 @@ export default function Dashboard() {
                   allowDecimals={false}
                   domain={semanal && umbral ? [0, (max: number) => Math.max(max, umbral + 1)] : [0, 'auto']}
                 />
-                <Tooltip content={<TooltipPersonalizado etiqueta="Plaga nueva" sufijo=" casos" />} />
+                <Tooltip content={<TooltipPersonalizado etiqueta="Afección nueva" sufijo=" casos" />} />
                 {/* El umbral es semanal: solo tiene sentido cuando cada punto es una semana */}
                 {semanal && umbral !== undefined && (
                   <ReferenceLine
@@ -506,7 +506,7 @@ export default function Dashboard() {
                 <Line
                   type="monotone"
                   dataKey="total"
-                  name="Plaga nueva"
+                  name="Afección nueva"
                   stroke={NARANJA}
                   strokeWidth={2}
                   dot={{ r: 3.5, fill: NARANJA, strokeWidth: 0 }}
@@ -558,7 +558,7 @@ function ModalPlagasNuevas({
         <div className="px-6 pt-6">
           <h2 className="text-xl font-bold text-gray-900">Casos para reentrenamiento</h2>
           <p className="mt-0.5 text-sm text-gray-500">
-            {total} {total === 1 ? 'caso resuelto' : 'casos resueltos'} como plaga nueva en el periodo
+            {total} {total === 1 ? 'caso resuelto' : 'casos resueltos'} como afección nueva en el periodo
             {total > casos.length && ` · Mostrando los ${casos.length} más recientes`}
           </p>
         </div>
