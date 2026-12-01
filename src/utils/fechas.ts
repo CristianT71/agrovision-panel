@@ -1,11 +1,18 @@
-// La API envía las fechas en ISO 8601; el panel las muestra con el formato de Colombia
+// La API envía las fechas en ISO 8601; el panel las muestra con el formato de Colombia y en la zona
+// horaria elegida en Ajustes
+import { zonaHoraria } from './zonaHoraria'
 
 const SIN_FECHA = '—'
 const esFechaValida = (iso: string | null | undefined): iso is string => Boolean(iso) && !Number.isNaN(Date.parse(iso as string))
 
 export function formatearFecha(iso: string): string {
   if (!esFechaValida(iso)) return SIN_FECHA
-  return new Date(iso).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' })
+  return new Date(iso).toLocaleDateString('es-CO', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: zonaHoraria(),
+  })
 }
 
 export function formatearFechaHora(iso: string, opciones: Intl.DateTimeFormatOptions = {}): string {
@@ -16,6 +23,7 @@ export function formatearFechaHora(iso: string, opciones: Intl.DateTimeFormatOpt
     year: 'numeric',
     hour: 'numeric',
     minute: '2-digit',
+    timeZone: zonaHoraria(),
     ...opciones,
   })
 }

@@ -1,3 +1,4 @@
+import { formatearFecha } from '../../utils/fechas'
 import { useEffect, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import TagInput from '../../components/TagInput/TagInput'
@@ -340,7 +341,7 @@ export default function PestDrawer({ ficha, onGuardada, onEliminada, onClose }: 
                     {ficha.avales.map((a) => (
                       <li key={a.id} className="flex justify-between rounded-md bg-[#eef4f0] px-3 py-1.5 text-xs text-gray-700">
                         <span>Tarjeta profesional {a.numeroTarjeta}</span>
-                        <span className="text-gray-400">{new Date(a.fechaAval).toLocaleDateString('es-CO')}</span>
+                        <span className="text-gray-400">{formatearFecha(a.fechaAval)}</span>
                       </li>
                     ))}
                   </ul>

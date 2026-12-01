@@ -3,19 +3,21 @@ import { useAjustesPersonales, useAjustesSistema } from './useAjustes'
 import Toggle from '../../components/Toggle/Toggle'
 import CorreoNotificaciones from './CorreoNotificaciones'
 import PoliticaDatosTarjeta from './PoliticaDatosTarjeta'
+import PushNavegador from './PushNavegador'
+import InfoPlataforma from './InfoPlataforma'
+import DatasetReentrenamiento from './DatasetReentrenamiento'
+import { useNavigate } from 'react-router-dom'
 import {
   CARGAS_MAXIMAS,
   EXPIRACIONES,
-  IDIOMAS,
   RETENCION_AUDITORIA,
-  SISTEMA,
+  RETENCIONES,
   UMBRALES_PLAGA,
   ZONAS_HORARIAS,
 } from './opcionesAjustes'
 import {
   EstadoAjustes,
   Fila,
-  InfoSistema,
   LogAuditoria,
   Selector,
   Subgrupo,
@@ -27,6 +29,14 @@ export default function SettingsAdmin() {
   const sistema = useAjustesSistema()
   const p = personales.datos
   const sis = sistema.datos
+  const navigate = useNavigate()
+
+  // El borrado automático no se puede deshacer: se confirma antes de encenderlo
+  const cambiarRetencion = (valor: string) => {
+    const borra = valor !== 'Nunca borrar'
+    if (borra && !window.confirm(`Las solicitudes cerradas hace más de ${valor} se borrarán para siempre, con sus fotos y mensajes. ¿Continuar?`)) return
+    sistema.cambiar('retencionSolicitudes', valor)
+  }
 
   // Hasta que lleguen los ajustes (o si fallan) solo se muestra el estado, sin controles con valores inventados
   if (!p || !sis) {
@@ -63,16 +73,7 @@ export default function SettingsAdmin() {
         }}
       />
 
-      {/* ---------- Idioma y región ---------- */}
-      <Tarjeta
-        titulo="Idioma y región"
-        descripcion="Localización de fechas, números y textos del sistema"
-      >
-        <Subgrupo icono="globo" titulo="Localización" />
-        <Fila etiqueta="Idioma de la interfaz">
-          <Selector valor={p.idioma} opciones={IDIOMAS} onChange={(v) => personales.cambiar('idioma', v)} />
-        </Fila>
-
+      <Tarjeta titulo="Región" descripcion="Zona en la que se muestran las fechas y horas del panel">
         <Subgrupo icono="reloj" titulo="Zona horaria" />
         <Fila etiqueta="Zona horaria">
           <Selector
@@ -141,15 +142,7 @@ export default function SettingsAdmin() {
           <span className="text-sm text-gray-500">Siempre activo</span>
         </Fila>
 
-        {/* RNF-01.3 — purga de GPS y EXIF */}
-        <Fila
-          etiqueta="Anonimizar exportaciones"
-          nota="Elimina GPS y metadatos EXIF al empaquetar datasets"
-        >
-          <span className="rounded-md bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-500">
-            Próximamente
-          </span>
-        </Fila>
+        <DatasetReentrenamiento />
       </Tarjeta>
 
       {/* ---------- Notificaciones — RF-02.5 ---------- */}
@@ -158,13 +151,7 @@ export default function SettingsAdmin() {
         descripcion="Canales y eventos para los que recibes alertas"
       >
         <Subgrupo icono="campana" titulo="Canales" />
-        <Fila etiqueta="Notificaciones push (navegador)">
-          <Toggle
-            activo={p.pushNavegador}
-            onChange={(v) => personales.cambiar('pushNavegador', v)}
-            etiqueta="Notificaciones push"
-          />
-        </Fila>
+        <PushNavegador activo={p.pushNavegador} onChange={(v) => personales.cambiar('pushNavegador', v)} />
         <CorreoNotificaciones />
 
         <p className="pt-5 text-sm text-gray-700">Eventos</p>
@@ -240,11 +227,9 @@ export default function SettingsAdmin() {
         <Subgrupo icono="base" titulo="Políticas de almacenamiento" />
         <Fila
           etiqueta="Retención de solicitudes"
-          nota="Por ahora las solicitudes se conservan sin borrarse automáticamente"
+          nota="Una vez al día borra las resueltas o descartadas que superen el plazo, con sus fotos"
         >
-          <span className="rounded-md bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-500">
-            Próximamente
-          </span>
+          <Selector valor={sis.retencionSolicitudes} opciones={RETENCIONES} onChange={cambiarRetencion} />
         </Fila>
         {/* RNF-01.2 — retención mínima de 2 años, no editable */}
         <Fila etiqueta="Retención de logs de auditoría">
@@ -257,10 +242,10 @@ export default function SettingsAdmin() {
 
       {/* ---------- Auditoría — RF-09.4 ---------- */}
       <Tarjeta titulo="Auditoría y cumplimiento">
-        <LogAuditoria />
+        <LogAuditoria onClick={() => navigate('/auditoria')} />
       </Tarjeta>
 
-      <InfoSistema datos={SISTEMA} />
+      <InfoPlataforma />
     </div>
   )
 }

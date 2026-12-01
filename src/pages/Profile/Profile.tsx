@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { obtenerSesion, calcularIniciales } from '../../api/auth/session'
 import { agronomosService, clavesAgronomos, type PerfilAgronomo } from '../../api/agronomos/agronomos.service'
 import { mensajeDeError } from '../../api/axios'
+import { formatearFecha } from '../../utils/fechas'
 
 /* Iconos de cada fila */
 const ICONOS: Record<string, React.ReactNode> = {
@@ -51,7 +52,7 @@ const CAMPOS: { etiqueta: string; icono: keyof typeof ICONOS; valor: (p: PerfilA
   { etiqueta: 'Correo electrónico', icono: 'mail', valor: (p) => p.correo },
   { etiqueta: 'N° tarjeta profesional', icono: 'card', valor: (p) => p.tarjetaProfesional },
   { etiqueta: 'Especialidad', icono: 'shield', valor: (p) => p.especialidad },
-  { etiqueta: 'Fecha de alta', icono: 'calendar', valor: (p) => new Date(p.fechaAlta).toLocaleDateString('es-CO') },
+  { etiqueta: 'Fecha de alta', icono: 'calendar', valor: (p) => formatearFecha(p.fechaAlta) },
   { etiqueta: 'Casos activos asignados', icono: 'inbox', valor: (p) => String(p.casosActivos) },
 ]
 

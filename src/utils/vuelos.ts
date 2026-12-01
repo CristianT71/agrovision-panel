@@ -24,11 +24,11 @@ export function duracionVuelo(segundos: number | null | undefined): string {
   const total = Math.floor(segundos)
   return `${Math.floor(total / 3600).toString().padStart(2, '0')}:${Math.floor(total % 3600 / 60).toString().padStart(2, '0')}:${(total % 60).toString().padStart(2, '0')}`
 }
-// Zona explícita: se conserva la hora colombiana incluso en equipos configurados en otra zona.
+// La zona sale de Ajustes (Colombia por defecto), no de la configuración del equipo.
 export function fechaVuelo(iso: string | null | undefined): string {
   if (!iso || !Number.isFinite(Date.parse(iso))) return '—'
   return formatearFechaHora(iso, {
-    timeZone: 'America/Bogota', year: 'numeric', month: 'short', day: '2-digit',
+    year: 'numeric', month: 'short', day: '2-digit',
     hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
   })
 }

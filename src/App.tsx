@@ -41,6 +41,7 @@ const CasesMap = lazy(() => import('./pages/CasesMap/CasesMap'))
 const Vuelos = lazyReact(() => import('./pages/Vuelos/Vuelos'))
 const VueloDetalle = lazyReact(() => import('./pages/Vuelos/VueloDetalle'))
 const ReglasZona = lazy(() => import('./pages/ReglasZona/ReglasZona'))
+const Auditoria = lazy(() => import('./pages/Auditoria/Auditoria'))
 
 function Inicio() {
   const sesion = obtenerSesion()
@@ -78,6 +79,7 @@ function App() {
               <Route path="/casos" element={<CasesInbox />} />
               <Route path="/modelos" element={<AiModels />} />
               <Route path="/cuentas" element={<Accounts />} />
+              <Route path="/auditoria" element={<Auditoria />} />
               <Route path="/detecciones" element={<DetectionsMonitor />} />
               <Route path="/mapa" element={<CasesMap />} />
               <Route path="/vuelos" element={<Vuelos />} />

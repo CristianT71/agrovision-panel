@@ -2,15 +2,12 @@ import type { AjustesPersonalesAgronomo } from '../../api/ajustes/ajustes.servic
 import { useAjustesPersonales } from './useAjustes'
 import Toggle from '../../components/Toggle/Toggle'
 import CorreoNotificaciones from './CorreoNotificaciones'
-import {
-  IDIOMAS,
-  SISTEMA,
-  ZONAS_HORARIAS,
-} from './opcionesAjustes'
+import { ZONAS_HORARIAS } from './opcionesAjustes'
+import PushNavegador from './PushNavegador'
+import InfoPlataforma from './InfoPlataforma'
 import {
   EstadoAjustes,
   Fila,
-  InfoSistema,
   Selector,
   Subgrupo,
   Tarjeta,
@@ -49,20 +46,7 @@ export default function SettingsAgronomo() {
         onReintentar={reintentar}
       />
 
-      {/* ---------- Idioma y región ---------- */}
-      <Tarjeta
-        titulo="Idioma y región"
-        descripcion="Localización de fechas, números y textos del panel"
-      >
-        <Subgrupo icono="globo" titulo="Localización" />
-        <Fila etiqueta="Idioma de la interfaz">
-          <Selector
-            valor={ajustes.idioma}
-            opciones={IDIOMAS}
-            onChange={(v) => cambiar('idioma', v)}
-          />
-        </Fila>
-
+      <Tarjeta titulo="Región" descripcion="Zona en la que se muestran las fechas y horas del panel">
         <Subgrupo icono="reloj" titulo="Zona horaria" />
         <Fila etiqueta="Zona horaria">
           <Selector
@@ -79,13 +63,7 @@ export default function SettingsAgronomo() {
         descripcion="Canales y eventos para los que recibes alertas"
       >
         <Subgrupo icono="campana" titulo="Canales" />
-        <Fila etiqueta="Notificaciones push (navegador)">
-          <Toggle
-            activo={ajustes.pushNavegador}
-            onChange={(v) => cambiar('pushNavegador', v)}
-            etiqueta="Notificaciones push"
-          />
-        </Fila>
+        <PushNavegador activo={ajustes.pushNavegador} onChange={(v) => cambiar('pushNavegador', v)} />
         <CorreoNotificaciones />
 
         <p className="pt-5 text-sm text-gray-700">Eventos</p>
@@ -98,7 +76,7 @@ export default function SettingsAgronomo() {
         </Fila>
       </Tarjeta>
 
-      <InfoSistema datos={SISTEMA} />
+      <InfoPlataforma />
     </div>
   )
 }

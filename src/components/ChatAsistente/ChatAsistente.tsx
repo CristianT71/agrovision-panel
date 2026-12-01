@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { codigoInforme, descargarInforme, enviarMensajeChat, ErrorAsistente } from '../../api/chat-multiespectral/chat.service'
 import { partirEnlaces } from './partirEnlaces'
+import PermisoIa from './PermisoIa'
 
 const PRIMARIO = 'rounded-xl bg-agro-green px-4 py-2 text-sm font-medium text-white hover:bg-green-800 disabled:opacity-50'
 
@@ -16,6 +17,7 @@ export default function ChatAsistente({ vueloId }: { vueloId?: string }) {
   const [enviando, setEnviando] = useState(false)
   const [error, setError] = useState('')
   const [descargando, setDescargando] = useState(false)
+  const [permitido, setPermitido] = useState(false)
   const sesion = useRef<string | null>(null)
   const peticion = useRef<AbortController | null>(null)
   useEffect(() => () => { const activa = peticion.current; peticion.current = null; activa?.abort() }, [])
@@ -23,7 +25,7 @@ export default function ChatAsistente({ vueloId }: { vueloId?: string }) {
   async function enviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
     const mensaje = texto.trim()
-    if (!mensaje || !vueloId || peticion.current) return
+    if (!mensaje || !vueloId || !permitido || peticion.current) return
     sesion.current ??= crypto.randomUUID()
     const controlador = new AbortController()
     peticion.current = controlador
@@ -79,8 +81,9 @@ export default function ChatAsistente({ vueloId }: { vueloId?: string }) {
     </div>
     <form onSubmit={enviar} className="space-y-2 p-4">
       {!vueloId && <p className="text-sm text-amber-700">Abre un vuelo para usar el asistente.</p>}
+      <PermisoIa permitido={permitido} onCambiar={setPermitido} />
       {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
-      <div className="flex items-end gap-3"><label htmlFor="mensaje-chat-multiespectral" className="sr-only">Mensaje para el asistente</label><textarea id="mensaje-chat-multiespectral" value={texto} onChange={e => setTexto(e.target.value)} disabled={!vueloId || enviando} maxLength={4000} rows={2} placeholder="Escribe tu pregunta…" className="min-h-12 flex-1 resize-y rounded-xl border border-gray-200 px-3 py-2 text-sm text-gray-800 focus:border-agro-green focus:outline-none disabled:bg-gray-50" /><button className={PRIMARIO} disabled={!vueloId || enviando || !texto.trim()}>Enviar</button></div>
+      <div className="flex items-end gap-3"><label htmlFor="mensaje-chat-multiespectral" className="sr-only">Mensaje para el asistente</label><textarea id="mensaje-chat-multiespectral" value={texto} onChange={e => setTexto(e.target.value)} disabled={!vueloId || enviando || !permitido} maxLength={4000} rows={2} placeholder="Escribe tu pregunta…" className="min-h-12 flex-1 resize-y rounded-xl border border-gray-200 px-3 py-2 text-sm text-gray-800 focus:border-agro-green focus:outline-none disabled:bg-gray-50" /><button className={PRIMARIO} disabled={!vueloId || enviando || !permitido || !texto.trim()}>Enviar</button></div>
     </form>
   </section>}
     <button type="button" aria-label={abierto ? 'Cerrar asistente de análisis' : 'Abrir asistente de análisis'} aria-expanded={abierto} aria-controls="chat-multiespectral" onClick={() => setAbierto(actual => !actual)} className="flex h-14 w-14 items-center justify-center rounded-full bg-agro-green text-white shadow-lg transition hover:bg-green-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-agro-green">

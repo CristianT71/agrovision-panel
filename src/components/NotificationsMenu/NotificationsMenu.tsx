@@ -9,6 +9,8 @@ import {
 import { obtenerSesion } from '../../api/auth/session'
 import { mensajeDeError } from '../../api/axios'
 import { haceCuanto } from '../../utils/fechas'
+import { avisarEnNavegador } from '../../utils/avisoNavegador'
+import { ajustesService, clavesAjustes } from '../../api/ajustes/ajustes.service'
 import {
   guardarSonidoActivo,
   prepararSonido,
@@ -48,6 +50,9 @@ export default function NotificationsMenu() {
 
   const noLeidas = contador.data?.total ?? 0
 
+  const ajustes = useQuery({ queryKey: clavesAjustes.mios, queryFn: ajustesService.obtenerMios })
+  const pushActivo = ajustes.data?.pushNavegador === true
+
   // El navegador solo deja sonar tras la primera interacción
   useEffect(() => prepararSonido(), [])
 
@@ -59,8 +64,18 @@ export default function NotificationsMenu() {
     if (previo !== null && noLeidas > previo) {
       setSacudiendo(true)
       if (sonido) sonarNotificacion()
+      if (pushActivo) {
+        // La más reciente sin leer es la que acaba de llegar
+        void notificacionesService
+          .listar(1)
+          .then(({ items }) => {
+            const nueva = items[0]
+            if (nueva && !nueva.leida) avisarEnNavegador(nueva.titulo, nueva.descripcion, nueva.id)
+          })
+          .catch(() => {})
+      }
     }
-  }, [noLeidas, contador.data, sonido])
+  }, [noLeidas, contador.data, sonido, pushActivo])
 
   // También avisa en la pestaña si la persona está en otra ventana
   useEffect(() => {
@@ -103,7 +118,8 @@ export default function NotificationsMenu() {
   // Lleva al recurso relacionado según el rol
   const destino = (n: Notificacion): string | null => {
     // RF-06.7 — la alerta de plagas nuevas no apunta a un recurso: se revisa en el tablero
-    if (n.tipo === 'alerta_plaga') return esAdmin ? '/dashboard' : null
+    if (n.tipo === 'alerta_plaga' || n.tipo === 'fallo_ota') return esAdmin ? '/dashboard' : null
+    if (n.tipo === 'despliegue_modelo') return esAdmin ? '/modelos' : null
     switch (n.referenciaTipo) {
       case 'solicitud':
         if (esAdmin) return '/casos'

@@ -3,7 +3,6 @@ import { api } from '../axios'
 // Preferencias de la propia cuenta. La API solo devuelve las que existen para el rol:
 // el agrónomo no recibe los eventos del administrador y viceversa.
 export interface AjustesPersonales {
-  idioma: string
   zonaHoraria: string
   pushNavegador: boolean
   // Eventos del administrador
@@ -11,17 +10,19 @@ export interface AjustesPersonales {
   alertaPlagaNueva: boolean
   despliegues: boolean
   fallosOTA: boolean
+  // El administrador acepta enviar imágenes de los lotes al proveedor de IA
+  aceptaImagenesIa: boolean
   // Eventos del agrónomo
   nuevasSolicitudes: boolean
 }
 
 export type AjustesPersonalesAdmin = Pick<
   AjustesPersonales,
-  'idioma' | 'zonaHoraria' | 'pushNavegador' | 'casosSinAsignar' | 'alertaPlagaNueva' | 'despliegues' | 'fallosOTA'
+  'zonaHoraria' | 'pushNavegador' | 'casosSinAsignar' | 'alertaPlagaNueva' | 'despliegues' | 'fallosOTA'
 >
 export type AjustesPersonalesAgronomo = Pick<
   AjustesPersonales,
-  'idioma' | 'zonaHoraria' | 'pushNavegador' | 'nuevasSolicitudes'
+  'zonaHoraria' | 'pushNavegador' | 'nuevasSolicitudes'
 >
 
 // Configuración global de la plataforma (solo el administrador la ve y la cambia)
@@ -30,6 +31,7 @@ export interface AjustesSistema {
   cargaMaximaAgronomo: string
   umbralPlagaNueva: string
   expiracionSesion: string
+  retencionSolicitudes: string
 }
 
 export const ajustesService = {
