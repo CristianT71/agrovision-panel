@@ -1,8 +1,10 @@
 import { useMemo, useState, type ReactNode } from 'react'
-import { useMutation, useQuery, useQueryClient, type UseQueryResult } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery, useQueryClient, type UseQueryResult } from '@tanstack/react-query'
 import {
   clavesProductores,
+  LIMITE_PRODUCTORES,
   productoresService,
+  type FiltrosProductores,
   type EstadoProductor,
   type Productor,
 } from '../../api/productores/productores.service'
@@ -17,6 +19,9 @@ import { calcularIniciales } from '../../api/auth/session'
 import { mensajeDeError } from '../../api/axios'
 import { formatearFecha } from '../../utils/fechas'
 import { tamanoLegible } from '../../utils/archivos'
+import { useValorRetrasado } from '../../utils/useValorRetrasado'
+import { usePaginaDeFiltros } from '../../utils/usePaginaDeFiltros'
+import Paginacion from '../../components/Paginacion/Paginacion'
 import { VERSION_POLITICA_DATOS } from '../Settings/politicaDatos'
 
 type Pestana = 'productores' | 'agronomos'
@@ -86,9 +91,19 @@ export default function Accounts() {
   const [accion, setAccion] = useState<Accion | null>(null)
   const [documentosDe, setDocumentosDe] = useState<AgronomoResumen | null>(null)
 
+  // RNF-03.1 — los productores llegan por páginas y la búsqueda la hace la API
+  const busquedaAplicada = useValorRetrasado(busqueda.trim())
+  const [pagina, setPagina] = usePaginaDeFiltros(busquedaAplicada)
+  const filtrosProductores: FiltrosProductores = {
+    busqueda: busquedaAplicada || undefined,
+    pagina,
+    limite: LIMITE_PRODUCTORES,
+  }
+
   const productores = useQuery({
-    queryKey: clavesProductores.lista(),
-    queryFn: () => productoresService.listar(),
+    queryKey: clavesProductores.lista(filtrosProductores),
+    queryFn: () => productoresService.listar(filtrosProductores),
+    placeholderData: keepPreviousData,
   })
 
   const agronomos = useQuery({
@@ -96,15 +111,7 @@ export default function Accounts() {
     queryFn: () => agronomosService.listar(),
   })
 
-  // La búsqueda se aplica en el navegador sobre lo que devolvió la API
-  const productoresVisibles = useMemo(() => {
-    const lista = productores.data ?? []
-    const q = normalizar(busqueda.trim())
-    if (!q) return lista
-    return lista.filter((p) =>
-      [p.nombre, p.finca, p.municipio, p.vereda].some((t) => normalizar(t).includes(q)),
-    )
-  }, [productores.data, busqueda])
+  const productoresVisibles = productores.data?.datos ?? []
 
   const agronomosVisibles = useMemo(() => {
     const lista = agronomos.data ?? []
@@ -184,7 +191,7 @@ export default function Accounts() {
       <div className="mt-4 inline-flex gap-1 rounded-xl bg-[#eef4f0] p-1">
         {(
           [
-            { id: 'productores' as Pestana, label: 'Productores', total: productores.data?.length ?? 0 },
+            { id: 'productores' as Pestana, label: 'Productores', total: productores.data?.total ?? 0 },
             { id: 'agronomos' as Pestana, label: 'Agrónomos', total: agronomos.data?.length ?? 0 },
           ]
         ).map((t) => (
@@ -224,6 +231,7 @@ export default function Accounts() {
                 <FilaEstado
                   consulta={productores}
                   columnas={7}
+                  sinDatos={productores.data?.total === 0 && !busquedaAplicada}
                   visibles={productoresVisibles.length}
                   textoCarga="Cargando productores..."
                   textoError="No se pudieron cargar los productores."
@@ -319,6 +327,7 @@ export default function Accounts() {
                 <FilaEstado
                   consulta={agronomos}
                   columnas={7}
+                  sinDatos={agronomos.data?.length === 0}
                   visibles={agronomosVisibles.length}
                   textoCarga="Cargando agrónomos..."
                   textoError="No se pudieron cargar los agrónomos."
@@ -404,6 +413,16 @@ export default function Accounts() {
           )}
         </div>
       </div>
+
+      {pestana === 'productores' && productores.data && productores.data.total > 0 && (
+        <Paginacion
+          total={productores.data.total}
+          pagina={pagina}
+          limite={LIMITE_PRODUCTORES}
+          cargando={productores.isPlaceholderData}
+          onCambiar={setPagina}
+        />
+      )}
 
       {accion && (
         <ModalConfirmacion
@@ -531,14 +550,16 @@ function EstadoPolitica({ version, fecha }: { version: string | null; fecha: str
 function FilaEstado({
   consulta,
   columnas,
+  sinDatos,
   visibles,
   textoCarga,
   textoError,
   textoVacio,
   textoSinCoincidencias,
 }: {
-  consulta: UseQueryResult<unknown[]>
+  consulta: UseQueryResult<unknown>
   columnas: number
+  sinDatos: boolean
   visibles: number
   textoCarga: string
   textoError: string
@@ -562,7 +583,7 @@ function FilaEstado({
         </button>
       </div>
     )
-  } else if (consulta.data.length === 0) {
+  } else if (sinDatos) {
     contenido = <span className="text-gray-400">{textoVacio}</span>
   } else if (visibles === 0) {
     contenido = <span className="text-gray-400">{textoSinCoincidencias}</span>

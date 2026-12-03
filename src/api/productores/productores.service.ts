@@ -24,11 +24,23 @@ export interface FiltrosProductores {
   consentimiento?: boolean
   municipio?: string
   busqueda?: string
+  pagina?: number
+  limite?: number
+}
+
+// Deben coincidir con los de la API (RNF-03.1)
+export const LIMITE_PRODUCTORES = 20
+
+export interface PaginaProductores {
+  datos: Productor[]
+  total: number
+  pagina: number
+  limite: number
 }
 
 export const productoresService = {
   listar: (filtros: FiltrosProductores = {}) =>
-    api.get<Productor[]>('/productores', { params: filtros }).then((r) => r.data),
+    api.get<PaginaProductores>('/productores', { params: filtros }).then((r) => r.data),
   validar: (id: string) => api.patch<Productor>(`/productores/${id}/validar`).then((r) => r.data),
   // RF-10.3 — la API exige la confirmación explícita. Otorgarlo solo lo puede hacer el productor desde la app.
   revocarConsentimiento: (id: string) =>
